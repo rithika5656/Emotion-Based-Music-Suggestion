@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion-Based Music Suggestion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Emotion-Based Music Suggestion</h1>
+            <p>Select your mood and discover the perfect playlist</p>
+        </header>
+
+        <div class="mood-selector">
+            <h2>How are you feeling?</h2>
+            <div class="mood-buttons">
+                <button class="mood-btn happy-btn" onclick="selectMood('happy')">
+                    😊 Happy
+                </button>
+                <button class="mood-btn sad-btn" onclick="selectMood('sad')">
+                    😢 Sad
+                </button>
+                <button class="mood-btn stressed-btn" onclick="selectMood('stressed')">
+                    😰 Stressed
+                </button>
+            </div>
+        </div>
+
+        <div id="playlist-container" class="playlist-container hidden">
+            <h2 id="playlist-title"></h2>
+            <div id="playlist-songs" class="playlist-songs"></div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            Loading your playlist...
+        </div>
+
+        <div id="error" class="error hidden"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
